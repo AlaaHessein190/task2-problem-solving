@@ -1,0 +1,162 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    direction: rtl;
+}
+
+.box {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    max-width: 500px;
+    width: 100%;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+h2 {
+    color: #333;
+    margin-bottom: 20px;
+    font-size: 28px;
+    font-weight: 700;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+hr {
+    border: none;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #667eea, transparent);
+    margin: 25px 0;
+}
+
+p {
+    margin: 15px 0;
+    font-size: 18px;
+    color: #555;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+strong {
+    color: #333;
+    font-weight: 700;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-size: 20px;
+}
+
+.evaluation {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    padding: 15px 25px;
+    border-radius: 50px;
+    font-size: 22px;
+    font-weight: 700;
+    margin-top: 25px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    display: block;
+    text-align: center;
+}
+
+
+
+/* تأثيرات إضافية للعناصر */
+.box p:not(.evaluation) {
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(102, 126, 234, 0.1);
+    transition: all 0.3s ease;
+}
+
+.box p:not(.evaluation):hover {
+    background: rgba(102, 126, 234, 0.05);
+    padding-right: 15px;
+    border-radius: 8px;
+}
+
+/* تأثيرات متحركة */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.box {
+    animation: fadeIn 0.8s ease-out;
+}
+
+/* تصميم متجاوب للشاشات الصغيرة */
+@media (max-width: 768px) {
+    .box {
+        padding: 30px 20px;
+        margin: 20px;
+    }
+    
+    h2 {
+        font-size: 24px;
+    }
+    
+    p {
+        font-size: 16px;
+        flex-direction: column;
+        text-align: right;
+        gap: 5px;
+    }
+    
+    strong {
+        font-size: 18px;
+    }
+    
+    .evaluation {
+        font-size: 20px;
+        padding: 12px 20px;
+    }
+}
+
+/* تخصيص الألوان حسب التقييم */
+.evaluation[style*="ممتاز جدا"] {
+    background: linear-gradient(135deg, #4CAF50, #45a049);
+}
+
+.evaluation[style*="جيد جدا"] {
+    background: linear-gradient(135deg, #2196F3, #1976D2);
+}
+
+.evaluation[style*="مقبول"] {
+    background: linear-gradient(135deg, #FF9800, #F57C00);
+}
+
+.evaluation[style*="ضعيف"] {
+    background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+}
+
+.evaluation[style*="راسب"] {
+    background: linear-gradient(135deg, #f44336, #d32f2f);
+}
